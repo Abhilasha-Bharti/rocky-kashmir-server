@@ -1,0 +1,23 @@
+﻿{
+  "name": "rocky-kashmir-server",
+  "version": "1.0.0",
+  "description": "Rocky Kashmir - rocky-kashmir-server",
+  "main": "index.js",
+  "scripts": {
+    "build": "echo \"Build script not configured\"",
+    "lint": "eslint .",
+    "test": "echo \"Test script not configured\"",
+    "dev": "echo \"Dev script not configured\"",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.0.11",
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "prettier": "^3.3.3",
+    "eslint": "^9.8.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
