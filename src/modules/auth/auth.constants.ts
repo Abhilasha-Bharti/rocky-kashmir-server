@@ -1,0 +1,9 @@
+export const ACCOUNT_STATUS = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+  BLOCKED: 'BLOCKED',
+  SUSPENDED: 'SUSPENDED',
+} as const;
+
+export type AccountStatusType = (typeof ACCOUNT_STATUS)[keyof typeof ACCOUNT_STATUS];

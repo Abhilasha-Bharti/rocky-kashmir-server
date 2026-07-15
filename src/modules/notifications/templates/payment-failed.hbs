@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+</head>
+<body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+    <div style="max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 5px;">
+        <h2 style="color: #c0392b;">Payment Failed</h2>
+        <p>Dear {{customerName}},</p>
+        <p>We noticed an issue with your recent payment attempt for <strong>₹{{amount}}</strong>.</p>
+        <ul>
+            <li><strong>Payment ID:</strong> {{paymentId}}</li>
+            <li><strong>Booking ID:</strong> {{bookingNumber}}</li>
+        </ul>
+        <p>Please try again or contact your bank if the issue persists.</p>
+        <a href="{{retryLink}}" style="display: inline-block; padding: 10px 20px; background-color: #2980b9; color: #fff; text-decoration: none; border-radius: 4px; margin-top: 10px;">Retry Payment</a>
+        <br><br>
+        <p>Best Regards,</p>
+        <p>Rocky Kashmir Team</p>
+    </div>
+</body>
+</html>

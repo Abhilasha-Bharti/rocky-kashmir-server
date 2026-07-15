@@ -1,0 +1,33 @@
+export const PAYMENT_CONSTANTS = {
+  STATUS: {
+    CREATED: 'CREATED',
+    PENDING: 'PENDING',
+    AUTHORIZED: 'AUTHORIZED',
+    CAPTURED: 'CAPTURED',
+    PAID: 'PAID',
+    FAILED: 'FAILED',
+    CANCELLED: 'CANCELLED',
+    REFUNDED: 'REFUNDED',
+    PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED',
+  },
+  METHOD: {
+    CARD: 'CARD',
+    UPI: 'UPI',
+    NETBANKING: 'NETBANKING',
+    WALLET: 'WALLET',
+    EMI: 'EMI',
+    PAY_LATER: 'PAY_LATER',
+    UNKNOWN: 'UNKNOWN',
+  },
+  PROVIDER: {
+    RAZORPAY: 'RAZORPAY',
+  },
+  CURRENCY: {
+    INR: 'INR',
+  },
+} as const;
+
+export type PaymentStatusType = typeof PAYMENT_CONSTANTS.STATUS[keyof typeof PAYMENT_CONSTANTS.STATUS];
+export type PaymentMethodType = typeof PAYMENT_CONSTANTS.METHOD[keyof typeof PAYMENT_CONSTANTS.METHOD];
+export type PaymentProviderType = typeof PAYMENT_CONSTANTS.PROVIDER[keyof typeof PAYMENT_CONSTANTS.PROVIDER];
+export type PaymentCurrencyType = typeof PAYMENT_CONSTANTS.CURRENCY[keyof typeof PAYMENT_CONSTANTS.CURRENCY];

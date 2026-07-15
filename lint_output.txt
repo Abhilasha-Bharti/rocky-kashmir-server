@@ -1,0 +1,122 @@
+
+> rocky-kashmir-server@1.0.0 lint
+> eslint .
+
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\components\index.ts
+  7:23  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\paths\booking.paths.ts
+  1:43  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\paths\index.ts
+  10:10  warning  'OpenAPIV3_1' is defined but never used   @typescript-eslint/no-unused-vars
+  12:36  error    Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\schemas\album.schemas.ts
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\schemas\category.schemas.ts
+  1:1   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  2:10  warning  'OpenAPIV3_1' is defined but never used                                                                @typescript-eslint/no-unused-vars
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\schemas\collection.schemas.ts
+  1:1   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  2:10  warning  'OpenAPIV3_1' is defined but never used                                                                @typescript-eslint/no-unused-vars
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\schemas\media.schemas.ts
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\docs\schemas\photo.schemas.ts
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\bookings\booking.repository.ts
+    4:40  warning  'NotFoundError' is defined but never used  @typescript-eslint/no-unused-vars
+   18:7   warning  Unexpected console statement               no-console
+   31:7   warning  Unexpected console statement               no-console
+   44:7   warning  Unexpected console statement               no-console
+   71:7   warning  Unexpected console statement               no-console
+   90:7   warning  Unexpected console statement               no-console
+  112:7   warning  Unexpected console statement               no-console
+  124:7   warning  Unexpected console statement               no-console
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\gallery\albums\album.repository.ts
+   18:7  warning  Unexpected console statement  no-console
+   38:7  warning  Unexpected console statement  no-console
+   58:7  warning  Unexpected console statement  no-console
+   85:7  warning  Unexpected console statement  no-console
+  104:7  warning  Unexpected console statement  no-console
+  121:7  warning  Unexpected console statement  no-console
+  143:7  warning  Unexpected console statement  no-console
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\gallery\categories\category.repository.ts
+    5:40  warning  'NotFoundError' is defined but never used                                                              @typescript-eslint/no-unused-vars
+   15:7   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+   30:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   41:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   66:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   83:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   99:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+  115:7   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  140:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\gallery\collections\collection.repository.ts
+   15:7   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+   34:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   49:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   79:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+   95:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+  107:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+  123:7   warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  148:14  warning  'error' is defined but never used                                                                      @typescript-eslint/no-unused-vars
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\gallery\collections\collection.service.ts
+  9:10  warning  'ConflictError' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\gallery\photos\photo.repository.ts
+   18:7  warning  Unexpected console statement  no-console
+   32:7  warning  Unexpected console statement  no-console
+   46:7  warning  Unexpected console statement  no-console
+   74:7  warning  Unexpected console statement  no-console
+   95:7  warning  Unexpected console statement  no-console
+  113:7  warning  Unexpected console statement  no-console
+  130:7  warning  Unexpected console statement  no-console
+  152:7  warning  Unexpected console statement  no-console
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\media\media.middleware.ts
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\media\media.repository.ts
+  15:7  warning  Unexpected console statement  no-console
+  27:7  warning  Unexpected console statement  no-console
+  39:7  warning  Unexpected console statement  no-console
+  58:7  warning  Unexpected console statement  no-console
+  80:7  warning  Unexpected console statement  no-console
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\media\media.validation.ts
+  2:10  warning  'MEDIA_CONSTANTS' is defined but never used  @typescript-eslint/no-unused-vars
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\packages\package.repository.ts
+    1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+    3:8  warning  'mongoose' is defined but never used                                                                   @typescript-eslint/no-unused-vars
+   21:7  warning  Unexpected console statement                                                                           no-console
+   35:7  warning  Unexpected console statement                                                                           no-console
+   48:7  warning  Unexpected console statement                                                                           no-console
+   60:7  warning  Unexpected console statement                                                                           no-console
+   87:7  warning  Unexpected console statement                                                                           no-console
+  147:7  warning  Unexpected console statement                                                                           no-console
+  169:7  warning  Unexpected console statement                                                                           no-console
+  182:7  warning  Unexpected console statement                                                                           no-console
+  199:7  warning  Unexpected console statement                                                                           no-console
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\modules\payments\payment.repository.ts
+  1:1  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/no-explicit-any')
+  3:8  warning  'mongoose' is defined but never used                                                                   @typescript-eslint/no-unused-vars
+
+E:\Rocky-Kashmir-Photographer\rocky-kashmir-server\src\providers\cloudinary\cloudinary.provider.ts
+  37:13  warning  Unexpected console statement  no-console
+  61:7   warning  Unexpected console statement  no-console
+
+✖ 74 problems (3 errors, 71 warnings)
+  0 errors and 12 warnings potentially fixable with the `--fix` option.
+
