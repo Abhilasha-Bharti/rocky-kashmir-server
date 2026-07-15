@@ -1,5 +1,3 @@
- 
-import { OpenAPIV3_1 } from 'openapi-types';
 
 export const categorySchemas: Record<string, unknown> = {
   Category: {

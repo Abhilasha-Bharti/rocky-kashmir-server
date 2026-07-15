@@ -5,10 +5,10 @@ import { env } from '../config/env.config';
 interface AppError extends Error {
   statusCode?: number;
   code?: string;
+  errors?: unknown[];
 }
 
 export const errorMiddleware = (err: AppError, req: Request, res: Response, _next: NextFunction): void => {
-  console.error('DEBUG: Unhandled Error Caught', err.stack);
   logger.error({ err, reqId: req.id }, 'Unhandled Error Caught');
 
   const statusCode = err.statusCode || 500;
@@ -17,7 +17,7 @@ export const errorMiddleware = (err: AppError, req: Request, res: Response, _nex
   res.status(statusCode).json({
     success: false,
     message,
-    errors: env.NODE_ENV === 'development' ? err.stack : undefined,
+    errors: err.errors || (env.NODE_ENV === 'development' ? err.stack : undefined),
     code: err.code || 'INTERNAL_SERVER_ERROR',
   });
 };

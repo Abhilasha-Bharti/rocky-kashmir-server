@@ -6,7 +6,7 @@ import { ICollectionDocument } from './collection.types';
 import { CollectionStatus } from './collection.constants';
 import { CreateCollectionInput, UpdateCollectionInput, CollectionQueryInput } from './collection.validation';
 import { generateSlug } from '../../../utils/slug.util';
-import { ConflictError, NotFoundError, ValidationError } from '../../../core/errors/custom.error';
+import { NotFoundError, ValidationError } from '../../../core/errors/custom.error';
 
 export class CollectionService {
   /**

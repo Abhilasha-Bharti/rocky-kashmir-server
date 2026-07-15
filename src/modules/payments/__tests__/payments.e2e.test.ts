@@ -9,21 +9,7 @@ import { BOOKING_CONSTANTS } from '../../bookings/booking.constants';
 import { User } from '../../auth/auth.model';
 import { generateAccessToken } from '../../../utils/token.util';
 
-// Mock razorpayProvider
-jest.mock('../../../providers/razorpay/razorpay.provider', () => ({
-  razorpayProvider: {
-    createOrder: jest.fn().mockResolvedValue({ id: 'order_12345', amount: 10000, currency: 'INR' } as never),
-    verifySignature: jest.fn().mockImplementation(((orderId: string, paymentId: string, signature: string) => {
-      // For tests, valid signature is 'valid_signature'
-      return signature === 'valid_signature';
-    }) as never),
-    verifyWebhookSignature: jest.fn().mockImplementation(((payload: string, signature: string) => {
-      return signature === 'valid_webhook_sig';
-    }) as never),
-    fetchPayment: jest.fn().mockResolvedValue({ id: 'pay_123', method: 'card', status: 'captured' } as never),
-    refundPayment: jest.fn().mockResolvedValue({ id: 'rfnd_123', amount: 5000, status: 'processed' } as never),
-  }
-}));
+import { razorpayProvider } from '../../../providers/razorpay/razorpay.provider';
 
 describe('Payments API E2E', () => {
   let adminToken: string;
@@ -46,6 +32,18 @@ describe('Payments API E2E', () => {
     });
     adminId = admin._id as Types.ObjectId;
     adminToken = generateAccessToken({ id: adminId.toString(), role: 'ADMIN', email: 'admin_payments@rockykashmir.com' });
+  });
+
+  beforeEach(() => {
+    jest.spyOn(razorpayProvider, 'createOrder').mockResolvedValue({ id: 'order_12345', amount: 10000, currency: 'INR' } as never);
+    jest.spyOn(razorpayProvider, 'verifySignature').mockImplementation(((orderId: string, paymentId: string, signature: string) => {
+      return signature === 'valid_signature';
+    }) as never);
+    jest.spyOn(razorpayProvider, 'verifyWebhookSignature').mockImplementation(((payload: string, signature: string) => {
+      return signature === 'valid_webhook_sig';
+    }) as never);
+    jest.spyOn(razorpayProvider, 'fetchPayment').mockResolvedValue({ id: 'pay_123', method: 'card', status: 'captured' } as never);
+    jest.spyOn(razorpayProvider, 'refundPayment').mockResolvedValue({ id: 'rfnd_123', amount: 5000, status: 'processed' } as never);
   });
 
   afterAll(async () => {
@@ -113,17 +111,18 @@ describe('Payments API E2E', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .send({ bookingId: bookingId.toString() });
 
-      expect(res.status).toBe(400); // Bad Request or NotFound
+      expect(res.status).toBe(404); // Bad Request or NotFound
     });
   });
 
   describe('POST /api/v1/payments/verify', () => {
     beforeEach(async () => {
       // Recreate order
-      await request(app)
+      const createRes = await request(app)
         .post('/api/v1/payments/create-order')
         .set('Authorization', `Bearer ${adminToken}`)
         .send({ bookingId: bookingId.toString() });
+      expect(createRes.status).toBe(201);
       paymentId = (await PaymentModel.findOne({ booking: bookingId }))!._id as Types.ObjectId;
     });
 
@@ -187,10 +186,11 @@ describe('Payments API E2E', () => {
 
   describe('POST /api/v1/payments/refund', () => {
     beforeEach(async () => {
-      await request(app)
+      const createRes = await request(app)
         .post('/api/v1/payments/create-order')
         .set('Authorization', `Bearer ${adminToken}`)
         .send({ bookingId: bookingId.toString() });
+      expect(createRes.status).toBe(201);
 
       await request(app)
         .post('/api/v1/payments/verify')
@@ -255,10 +255,12 @@ describe('Payments API E2E', () => {
 
   describe('POST /api/v1/payments/webhook', () => {
     it('should handle payment.captured webhook and sync', async () => {
-      await request(app)
+      const createRes = await request(app)
         .post('/api/v1/payments/create-order')
         .set('Authorization', `Bearer ${adminToken}`)
         .send({ bookingId: bookingId.toString() });
+        
+      expect(createRes.status).toBe(201);
 
       const payload = {
         event: 'payment.captured',

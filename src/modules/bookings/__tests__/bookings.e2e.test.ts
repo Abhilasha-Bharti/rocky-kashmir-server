@@ -77,7 +77,7 @@ describe('Booking API (E2E)', () => {
           totalAmount: 500,
         });
         
-      expect(res.status).toBe(400); // Validation failure
+      expect(res.status).toBe(422); // Validation failure
     });
 
     it('should reject past travel dates in service logic', async () => {

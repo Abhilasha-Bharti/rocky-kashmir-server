@@ -2,7 +2,7 @@
 import { Types, UpdateQuery } from 'mongoose';
 import { CategoryModel } from './category.model';
 import { ICategoryDocument, ICategory } from './category.types';
-import { DatabaseError, ConflictError, NotFoundError } from '../../../core/errors/custom.error';
+import { DatabaseError, ConflictError } from '../../../core/errors/custom.error';
 
 export class CategoryRepository {
   /**
@@ -27,7 +27,7 @@ export class CategoryRepository {
   async findById(id: string | Types.ObjectId): Promise<ICategoryDocument | null> {
     try {
       return await CategoryModel.findOne({ _id: id, isDeleted: false }).exec();
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to fetch category');
     }
   }
@@ -38,7 +38,7 @@ export class CategoryRepository {
   async findBySlug(slug: string): Promise<ICategoryDocument | null> {
     try {
       return await CategoryModel.findOne({ slug, isDeleted: false }).exec();
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to fetch category by slug');
     }
   }
@@ -63,7 +63,7 @@ export class CategoryRepository {
       ]);
 
       return { data, total };
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to fetch categories');
     }
   }
@@ -80,7 +80,7 @@ export class CategoryRepository {
       }
       const count = await CategoryModel.countDocuments(filter).exec();
       return count > 0;
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to check slug uniqueness');
     }
   }
@@ -96,7 +96,7 @@ export class CategoryRepository {
       }
       const count = await CategoryModel.countDocuments(filter).exec();
       return count > 0;
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to check name uniqueness');
     }
   }
@@ -137,7 +137,7 @@ export class CategoryRepository {
         }
       ).exec();
       return result.modifiedCount > 0;
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to soft delete category');
     }
   }

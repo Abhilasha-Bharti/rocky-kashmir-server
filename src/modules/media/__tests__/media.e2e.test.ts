@@ -1,13 +1,13 @@
 import request from 'supertest';
 import { Types } from 'mongoose';
 import { describe, it, expect, beforeAll, afterAll, jest } from '@jest/globals';
-import app from '../../../../app';
+import app from '../../../app';
 import { MediaModel } from '../media.model';
-import { User } from '../../../auth/auth.model';
-import { generateAccessToken } from '../../../../utils/token.util';
-import { cloudinaryProvider } from '../../../../providers/cloudinary/cloudinary.provider';
+import { User } from '../../auth/auth.model';
+import { generateAccessToken } from '../../../utils/token.util';
+import { cloudinaryProvider } from '../../../providers/cloudinary/cloudinary.provider';
 // Mock the entire Cloudinary Provider
-jest.mock('../../../../providers/cloudinary/cloudinary.provider', () => ({
+jest.mock('../../../providers/cloudinary/cloudinary.provider', () => ({
   cloudinaryProvider: {
     uploadStream: jest.fn(),
     deleteResource: jest.fn(),
@@ -98,14 +98,14 @@ describe('Media API (E2E)', () => {
       // Setup mock behavior for upload
       (cloudinaryProvider.uploadStream as jest.Mock).mockResolvedValue({
         public_id: 'mock_public_id_123',
-        secure_url: 'https://res.cloudinary.com/demo/image/upload/v1/mock_public_id_123.jpg',
-        url: 'http://res.cloudinary.com/demo/image/upload/v1/mock_public_id_123.jpg',
+        secure_url: 'https://cloudinary.com/mock_image.jpg',
+        url: 'http://cloudinary.com/mock_image.jpg',
         resource_type: 'image',
         format: 'jpg',
-        bytes: 500000,
+        bytes: 1024,
         width: 1920,
         height: 1080,
-      });
+      } as never);
 
       const res = await request(app)
         .post('/api/v1/media/upload')
@@ -158,7 +158,7 @@ describe('Media API (E2E)', () => {
   describe('DELETE /api/v1/media/:id', () => {
     it('should soft delete the media and trigger cloudinary delete', async () => {
       // Mock cloudinary delete
-      (cloudinaryProvider.deleteResource as jest.Mock).mockResolvedValue(true);
+      (cloudinaryProvider.deleteResource as jest.Mock).mockResolvedValue(true as never);
 
       const res = await request(app)
         .delete(`/api/v1/media/${mediaId}`)

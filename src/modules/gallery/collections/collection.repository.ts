@@ -31,7 +31,7 @@ export class CollectionRepository {
         query.populate('category', 'name slug coverImage');
       }
       return await query.exec();
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to fetch collection');
     }
   }
@@ -46,7 +46,7 @@ export class CollectionRepository {
         query.populate('category', 'name slug coverImage');
       }
       return await query.exec();
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to fetch collection by slug');
     }
   }
@@ -76,7 +76,7 @@ export class CollectionRepository {
       ]);
 
       return { data, total };
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to fetch collections');
     }
   }
@@ -92,7 +92,7 @@ export class CollectionRepository {
       }
       const count = await CollectionModel.countDocuments(filter).exec();
       return count > 0;
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to check slug uniqueness');
     }
   }
@@ -104,7 +104,7 @@ export class CollectionRepository {
     try {
       const count = await CollectionModel.countDocuments({ category: categoryId, isDeleted: false }).exec();
       return count > 0;
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to check category references');
     }
   }
@@ -145,7 +145,7 @@ export class CollectionRepository {
         }
       ).exec();
       return result.modifiedCount > 0;
-    } catch (error) {
+    } catch {
       throw new DatabaseError('Failed to soft delete collection');
     }
   }

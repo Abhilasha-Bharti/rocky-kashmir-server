@@ -6,7 +6,7 @@ const objectIdSchema = z.string().refine((val) => Types.ObjectId.isValid(val), {
   message: 'Invalid ObjectId format',
 });
 
-const timelineActionEnum = z.enum(Object.values(REVIEW_CONSTANTS.TIMELINE_ACTION) as [string, ...string[]]);
+
 const statusEnum = z.enum(Object.values(REVIEW_CONSTANTS.STATUS) as [string, ...string[]]);
 const sourceEnum = z.enum(Object.values(REVIEW_CONSTANTS.SOURCE) as [string, ...string[]]);
 const typeEnum = z.enum(Object.values(REVIEW_CONSTANTS.TYPE) as [string, ...string[]]);

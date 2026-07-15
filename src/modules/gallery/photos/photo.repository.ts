@@ -2,6 +2,7 @@ import { Types, UpdateQuery } from 'mongoose';
 import { PhotoModel } from './photo.model';
 import { IPhotoDocument, IPhoto } from './photo.types';
 import { DatabaseError, ConflictError } from '../../../core/errors/custom.error';
+import logger from '../../../config/logger.config';
 
 export class PhotoRepository {
   /**
@@ -15,7 +16,7 @@ export class PhotoRepository {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('A photo with this slug already exists');
       }
-      console.error('Database error in PhotoRepository.create:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.create');
       throw new DatabaseError('Failed to create photo');
     }
   }
@@ -26,10 +27,10 @@ export class PhotoRepository {
   async findById(id: string | Types.ObjectId): Promise<IPhotoDocument | null> {
     try {
       return await PhotoModel.findOne({ _id: id, isDeleted: false })
-        .populate('collection', 'name slug coverImage')
+        .populate('collectionId', 'name slug coverImage')
         .populate('media', 'publicId secureUrl format mimeType width height aspectRatio');
     } catch (error) {
-      console.error('Database error in PhotoRepository.findById:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.findById');
       throw new DatabaseError('Error retrieving photo');
     }
   }
@@ -40,10 +41,10 @@ export class PhotoRepository {
   async findBySlug(slug: string): Promise<IPhotoDocument | null> {
     try {
       return await PhotoModel.findOne({ slug, isDeleted: false })
-        .populate('collection', 'name slug coverImage')
+        .populate('collectionId', 'name slug coverImage')
         .populate('media', 'publicId secureUrl format mimeType width height aspectRatio');
     } catch (error) {
-      console.error('Database error in PhotoRepository.findBySlug:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.findBySlug');
       throw new DatabaseError('Error retrieving photo by slug');
     }
   }
@@ -63,7 +64,7 @@ export class PhotoRepository {
           .sort(options.sort || { displayOrder: 1, createdAt: -1 })
           .skip(options.skip || 0)
           .limit(options.limit || 10)
-          .populate('collection', 'name slug')
+          .populate('collectionId', 'name slug')
           .populate('media', 'secureUrl width height aspectRatio format')
           .lean() as unknown as IPhotoDocument[], // Using lean for read performance, cast required
         PhotoModel.countDocuments(queryFilter),
@@ -71,7 +72,7 @@ export class PhotoRepository {
 
       return { data, total };
     } catch (error) {
-      console.error('Database error in PhotoRepository.findMany:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.findMany');
       throw new DatabaseError('Failed to retrieve photos');
     }
   }
@@ -86,13 +87,13 @@ export class PhotoRepository {
         { $set: data },
         { new: true, runValidators: true }
       )
-        .populate('collection', 'name slug')
+        .populate('collectionId', 'name slug')
         .populate('media', 'secureUrl format width height');
     } catch (error: unknown) {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('A photo with this slug already exists');
       }
-      console.error('Database error in PhotoRepository.update:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.update');
       throw new DatabaseError('Failed to update photo');
     }
   }
@@ -110,7 +111,7 @@ export class PhotoRepository {
       const count = await PhotoModel.countDocuments(filter);
       return count > 0;
     } catch (error) {
-      console.error('Database error in PhotoRepository.slugExists:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.slugExists');
       throw new DatabaseError('Failed to check slug uniqueness');
     }
   }
@@ -127,7 +128,7 @@ export class PhotoRepository {
       const count = await PhotoModel.countDocuments(filter);
       return count > 0;
     } catch (error) {
-      console.error('Database error in PhotoRepository.nameExists:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.nameExists');
       throw new DatabaseError('Failed to check name uniqueness');
     }
   }
@@ -149,7 +150,7 @@ export class PhotoRepository {
       );
       return result.modifiedCount > 0;
     } catch (error) {
-      console.error('Database error in PhotoRepository.softDelete:', error);
+      logger.error({ err: error }, 'Database error in PhotoRepository.softDelete');
       throw new DatabaseError('Failed to delete photo');
     }
   }

@@ -86,7 +86,7 @@ describe('Photo API (E2E)', () => {
         .post('/api/v1/gallery/photos')
         .set('Authorization', `Bearer ${adminToken}`)
         .send({
-          collection: collectionId,
+          collectionId: collectionId,
           media: mediaId,
           name: 'Bride Portrait',
           alt: 'A beautiful bride',
@@ -106,7 +106,7 @@ describe('Photo API (E2E)', () => {
         .post('/api/v1/gallery/photos')
         .set('Authorization', `Bearer ${adminToken}`)
         .send({
-          collection: collectionId,
+          collectionId: collectionId,
           media: mediaId,
           name: 'Bride Portrait',
         });
@@ -121,7 +121,7 @@ describe('Photo API (E2E)', () => {
         .post('/api/v1/gallery/photos')
         .set('Authorization', `Bearer ${adminToken}`)
         .send({
-          collection: new Types.ObjectId().toString(),
+          collectionId: new Types.ObjectId().toString(),
           media: mediaId,
           name: 'Random Photo',
         });
@@ -138,7 +138,7 @@ describe('Photo API (E2E)', () => {
       expect(res.body.success).toBe(true);
       expect(res.body.data.length).toBeGreaterThan(0);
       // Ensure populated
-      expect(res.body.data[0].collection.name).toBe('Summer Wedding');
+      expect(res.body.data[0].collectionId.name).toBe('Summer Wedding');
       expect(res.body.data[0].media.secureUrl).toBe('https://cloudinary.com/test.jpg');
     });
   });

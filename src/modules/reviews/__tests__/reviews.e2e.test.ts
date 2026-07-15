@@ -1,35 +1,23 @@
-import mongoose from 'mongoose';
 import request from 'supertest';
-import { MongoMemoryServer } from 'mongodb-memory-server';
-import { Application } from 'express';
+
 import { describe, expect, beforeAll, afterAll, it, beforeEach } from '@jest/globals';
 import app from '../../../app';
 import { User } from '../../auth/auth.model';
 import { SharedCounterModel } from '../../common/counter/counter.model';
 import { REVIEW_CONSTANTS } from '../review.constants';
 import { ReviewModel } from '../review.model';
-import { MediaModel } from '../../media/media.model'; // Register Media model for .populate('images')
+
 import { generateAccessToken } from '../../../utils/token.util';
 
-let mongoServer: MongoMemoryServer;
 let adminToken: string;
 let adminUserId: string;
 
 beforeAll(async () => {
-  mongoServer = await MongoMemoryServer.create({
-    instance: {
-      dbName: 'rocky-kashmir-test-reviews'
-    }
-  });
-  const mongoUri = mongoServer.getUri();
-  
+      
   // Set testing environment variable
-  process.env.NODE_ENV = 'test';
-  process.env.MONGODB_URI = mongoUri;
   process.env.JWT_SECRET = 'test_secret_key_for_jwt_auth';
   
-  await mongoose.connect(mongoUri);
-  
+    
   // Create an ADMIN user and generate token
   const adminUser = new User({
     name: 'Admin User',
@@ -45,9 +33,7 @@ beforeAll(async () => {
 }, 30000); // 30s timeout for MongoMemoryServer
 
 afterAll(async () => {
-  await mongoose.disconnect();
-  await mongoServer.stop();
-});
+    });
 
 beforeEach(async () => {
   await ReviewModel.deleteMany({});

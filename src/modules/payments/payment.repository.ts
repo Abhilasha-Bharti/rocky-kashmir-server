@@ -1,6 +1,6 @@
  
 import { Types, UpdateQuery } from 'mongoose';
-import mongoose from 'mongoose';
+
 import { PaymentModel } from './payment.model';
 import { IPaymentDocument, IPayment } from './payment.types';
 import { DatabaseError, ConflictError } from '../../core/errors/custom.error';

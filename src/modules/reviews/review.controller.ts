@@ -8,7 +8,7 @@ import { REVIEW_CONSTANTS } from './review.constants';
 const reviewService = new ReviewService();
 
 export const createReview = asyncHandler(async (req: Request, res: Response) => {
-  console.log('DEBUG: createReview req.body =', req.body);
+
   const user = req.user as AuthenticatedUser | undefined;
   const review = await reviewService.createReview(req.body, user?.id);
   

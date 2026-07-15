@@ -50,17 +50,7 @@ export class ReviewService {
     const slug = this.generateSlug(data.customerName || 'customer', reviewNumber);
 
     // 4. Default timeline entry
-    const systemId = userId || new Types.ObjectId().toString(); // Use actual user if logged in, otherwise let it be a placeholder or actual guest ID if handled by middleware.
-    
-    // In our system, if it's public (no userId), we might not have a performedBy for timeline. 
-    // We should allow performedBy to be a string like 'SYSTEM' or 'GUEST', but schema requires ObjectId. 
-    // Actually, schema says type is ObjectId. Let's assume a generic system user exists, or just use the current customer's email as string if schema allows it (it doesn't, ref 'User').
-    // Let's omit timeline if no userId is provided, or we can use a dummy ObjectId if needed. 
-    // Wait, the schema says: `performedBy: { type: Schema.Types.ObjectId, ref: 'User', required: true }`.
-    // So `userId` MUST be a valid ObjectId. We will pass a null if public? Mongoose will throw validation error.
     // Let's create a generic system user ID for public actions if userId is not provided.
-    // For now, if no userId, we can skip the first timeline entry if it's not strictly enforced on creation (though schema says required).
-    // Actually, we must provide it. Let's generate a new ObjectId to represent GUEST.
     const timelineEntry = this.createTimelineEntry(
       REVIEW_CONSTANTS.TIMELINE_ACTION.CREATED,
       userId ? new Types.ObjectId(userId) : undefined,

@@ -1,5 +1,3 @@
- 
-import { OpenAPIV3_1 } from 'openapi-types';
 import { CollectionVisibility, CollectionStatus } from '../../modules/gallery/collections/collection.constants';
 
 export const collectionSchemas: Record<string, unknown> = {

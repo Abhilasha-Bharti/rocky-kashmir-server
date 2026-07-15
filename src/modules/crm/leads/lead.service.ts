@@ -102,7 +102,7 @@ export class LeadService {
       createdAt: new Date(),
     });
 
-    return updatedLead as ILeadDocument;
+    return (await this.repository.findById(id)) as ILeadDocument;
   }
 
   async updateStatus(id: string, newStatus: string, userId: string): Promise<ILeadDocument> {
@@ -153,7 +153,7 @@ export class LeadService {
       });
     }
 
-    return updatedLead as ILeadDocument;
+    return (await this.repository.findById(id)) as ILeadDocument;
   }
 
   async assignLead(id: string, assignedTo: string | null, userId: string): Promise<ILeadDocument> {
@@ -172,7 +172,7 @@ export class LeadService {
       metadata: { assignedTo }
     });
 
-    return updatedLead as ILeadDocument;
+    return (await this.repository.findById(id)) as ILeadDocument;
   }
 
   async addNote(id: string, note: string, privateNote: boolean, userId: string): Promise<ILeadDocument> {
@@ -193,7 +193,7 @@ export class LeadService {
       metadata: { private: privateNote }
     });
 
-    return updatedLead as ILeadDocument;
+    return (await this.repository.findById(id)) as ILeadDocument;
   }
 
   async convertLead(id: string, conversionData: Record<string, unknown>, userId: string): Promise<ILeadDocument> {
@@ -221,7 +221,7 @@ export class LeadService {
       metadata: conversionData
     });
 
-    return updatedLead as ILeadDocument;
+    return (await this.repository.findById(id)) as ILeadDocument;
   }
 
   async deleteLead(id: string, userId: string): Promise<void> {

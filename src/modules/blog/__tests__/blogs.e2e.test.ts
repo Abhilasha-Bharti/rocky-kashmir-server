@@ -1,36 +1,22 @@
-import { describe, expect, beforeAll, afterAll, it, beforeEach } from '@jest/globals';
+import { describe, expect, beforeAll, afterAll, it } from '@jest/globals';
 import request from 'supertest';
-import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../../../app';
 import { generateAccessToken } from '../../../utils/token.util';
-import { BlogModel } from '../blog.model';
+
 import { User } from '../../auth/auth.model';
 import { MediaModel } from '../../media/media.model';
 import { BLOG_CONSTANTS } from '../blog.constants';
 
 describe('Blog CMS E2E', () => {
-  let mongoServer: MongoMemoryServer;
-  let adminToken: string;
+    let adminToken: string;
   let adminId: string;
-  let mediaId: string;
+
   let blogId: string;
   let blogSlug: string;
 
   beforeAll(async () => {
-    mongoServer = await MongoMemoryServer.create({
-      instance: {
-        dbName: 'rocky-kashmir-test-blogs'
-      }
-    });
-    const mongoUri = mongoServer.getUri();
-    
     process.env.NODE_ENV = 'test';
-    process.env.MONGODB_URI = mongoUri;
     process.env.JWT_SECRET = 'test_secret_key_for_jwt_auth';
-    
-    await mongoose.connect(mongoUri);
-    
     // Create admin user
     const admin = await User.create({
       name: 'Admin User',
@@ -43,7 +29,7 @@ describe('Blog CMS E2E', () => {
     adminToken = generateAccessToken({ id: adminId, role: admin.role, email: admin.email });
     
     // Create mock media
-    const media = await MediaModel.create({
+    await MediaModel.create({
       fileName: 'test-blog.jpg',
       originalName: 'test-blog.jpg',
       publicId: 'test/test-blog',
@@ -61,13 +47,10 @@ describe('Blog CMS E2E', () => {
       createdBy: admin._id,
       updatedBy: admin._id,
     });
-    mediaId = media._id.toString();
   }, 30000);
 
   afterAll(async () => {
-    await mongoose.disconnect();
-    await mongoServer.stop();
-  });
+          });
 
   describe('Protected API (Admin)', () => {
     it('should create a DRAFT blog successfully', async () => {
@@ -147,10 +130,7 @@ describe('Blog CMS E2E', () => {
         .patch(`/api/v1/blogs/${blogId}/publish`)
         .set('Authorization', `Bearer ${adminToken}`);
         
-      if (res.status !== 200) {
-        console.error('Publish failed:', res.body);
-      }
-      
+
       expect(res.status).toBe(200);
 
       expect(res.body.data.status).toBe(BLOG_CONSTANTS.STATUS.PUBLISHED);

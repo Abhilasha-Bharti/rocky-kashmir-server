@@ -2,6 +2,7 @@ import { Types, UpdateQuery } from 'mongoose';
 import { MediaModel } from './media.model';
 import { IMediaDocument, IMedia } from './media.types';
 import { DatabaseError } from '../../core/errors/custom.error';
+import logger from '../../config/logger.config';
 
 export class MediaRepository {
   /**
@@ -12,7 +13,7 @@ export class MediaRepository {
       const media = new MediaModel(data);
       return await media.save();
     } catch (error) {
-      console.error('Database error in MediaRepository.create:', error);
+      logger.error({ err: error }, 'Database error in MediaRepository.create');
       throw new DatabaseError('Failed to create media record');
     }
   }
@@ -24,7 +25,7 @@ export class MediaRepository {
     try {
       return await MediaModel.findOne({ _id: id, isDeleted: false });
     } catch (error) {
-      console.error('Database error in MediaRepository.findById:', error);
+      logger.error({ err: error }, 'Database error in MediaRepository.findById');
       throw new DatabaseError('Error retrieving media');
     }
   }
@@ -36,7 +37,7 @@ export class MediaRepository {
     try {
       return await MediaModel.findOne({ publicId, isDeleted: false });
     } catch (error) {
-      console.error('Database error in MediaRepository.findByPublicId:', error);
+      logger.error({ err: error }, 'Database error in MediaRepository.findByPublicId');
       throw new DatabaseError('Error retrieving media');
     }
   }
@@ -55,7 +56,7 @@ export class MediaRepository {
         { new: true, runValidators: true }
       );
     } catch (error) {
-      console.error('Database error in MediaRepository.update:', error);
+      logger.error({ err: error }, 'Database error in MediaRepository.update');
       throw new DatabaseError('Failed to update media record');
     }
   }
@@ -77,7 +78,7 @@ export class MediaRepository {
       );
       return result.modifiedCount > 0;
     } catch (error) {
-      console.error('Database error in MediaRepository.softDelete:', error);
+      logger.error({ err: error }, 'Database error in MediaRepository.softDelete');
       throw new DatabaseError('Failed to delete media record');
     }
   }

@@ -1,7 +1,7 @@
 import { v2 as cloudinary, UploadApiOptions, UploadApiResponse } from 'cloudinary';
 import { env } from '../../config/env.config';
 import { InternalServerError } from '../../core/errors/custom.error';
-
+import logger from '../../config/logger.config';
 // Configure Cloudinary globally once
 cloudinary.config({
   cloud_name: env.CLOUDINARY_CLOUD_NAME,
@@ -34,7 +34,7 @@ export class CloudinaryProvider {
         finalOptions,
         (error, result) => {
           if (error) {
-            console.error('Cloudinary upload failed:', error);
+            logger.error({ err: error }, 'Cloudinary upload failed:');
             reject(new InternalServerError('Failed to upload media to Cloudinary'));
           } else if (result) {
             resolve(result);
@@ -58,7 +58,7 @@ export class CloudinaryProvider {
       // Depending on the cloudinary setup, it returns { result: 'ok' } or 'not found'
       return result.result === 'ok';
     } catch (error) {
-      console.error(`Cloudinary deletion failed for publicId: ${publicId}`, error);
+      logger.error({ err: error }, `Cloudinary deletion failed for publicId: ${publicId}`);
       throw new InternalServerError('Failed to delete media from Cloudinary');
     }
   }

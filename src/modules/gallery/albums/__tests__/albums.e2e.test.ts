@@ -82,7 +82,7 @@ describe('Album API (E2E)', () => {
     mediaId = media._id.toString();
 
     const photo = await PhotoModel.create({
-      collection: collectionId,
+      collectionId: collectionId,
       media: mediaId,
       name: 'Test Photo',
       slug: 'test-photo',
@@ -106,7 +106,7 @@ describe('Album API (E2E)', () => {
           name: 'Protected Album',
           visibility: 'PASSWORD_PROTECTED',
         });
-      expect(res.status).toBe(400); // Validation failure
+      expect(res.status).toBe(422); // Validation failure
     });
 
     it('should create a valid album', async () => {

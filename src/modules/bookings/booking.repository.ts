@@ -1,7 +1,8 @@
 import { Types, UpdateQuery } from 'mongoose';
 import { BookingModel } from './booking.model';
 import { IBookingDocument, IBooking } from './booking.types';
-import { DatabaseError, ConflictError, NotFoundError } from '../../core/errors/custom.error';
+import { DatabaseError, ConflictError } from '../../core/errors/custom.error';
+import logger from '../../config/logger.config';
 
 export class BookingRepository {
   /**
@@ -15,7 +16,7 @@ export class BookingRepository {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('A booking with this number already exists');
       }
-      console.error('Database error in BookingRepository.create:', error);
+      logger.error({ err: error }, 'Database error in BookingRepository.create');
       throw new DatabaseError('Failed to create booking');
     }
   }
@@ -28,7 +29,7 @@ export class BookingRepository {
       return await BookingModel.findOne({ _id: id, isDeleted: false })
         .populate('assignedTo', 'name email');
     } catch (error) {
-      console.error('Database error in BookingRepository.findById:', error);
+      logger.error({ err: error }, 'Database error in BookingRepository.findById');
       throw new DatabaseError('Error retrieving booking');
     }
   }
@@ -41,7 +42,7 @@ export class BookingRepository {
       return await BookingModel.findOne({ bookingNumber, isDeleted: false })
         .populate('assignedTo', 'name email');
     } catch (error) {
-      console.error('Database error in BookingRepository.findByBookingNumber:', error);
+      logger.error({ err: error }, 'Database error in BookingRepository.findByBookingNumber');
       throw new DatabaseError('Error retrieving booking by number');
     }
   }
@@ -68,7 +69,7 @@ export class BookingRepository {
 
       return { data, total };
     } catch (error) {
-      console.error('Database error in BookingRepository.findMany:', error);
+      logger.error({ err: error }, 'Database error in BookingRepository.findMany');
       throw new DatabaseError('Failed to retrieve bookings');
     }
   }
@@ -87,7 +88,7 @@ export class BookingRepository {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('A booking with this number already exists');
       }
-      console.error('Database error in BookingRepository.update:', error);
+      logger.error({ err: error }, 'Database error in BookingRepository.update');
       throw new DatabaseError('Failed to update booking');
     }
   }
@@ -109,7 +110,7 @@ export class BookingRepository {
       );
       return result.modifiedCount > 0;
     } catch (error) {
-      console.error('Database error in BookingRepository.softDelete:', error);
+      logger.error({ err: error }, 'Database error in BookingRepository.softDelete');
       throw new DatabaseError('Failed to delete booking');
     }
   }
@@ -121,7 +122,7 @@ export class BookingRepository {
     try {
       return await BookingModel.countDocuments();
     } catch (error) {
-      console.error('Database error in BookingRepository.getTotalCount:', error);
+      logger.error({ err: error }, 'Database error in BookingRepository.getTotalCount');
       throw new DatabaseError('Failed to count bookings');
     }
   }

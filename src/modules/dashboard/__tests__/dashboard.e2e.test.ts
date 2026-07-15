@@ -1,7 +1,6 @@
 import { describe, expect, beforeAll, afterAll, it } from '@jest/globals';
 import request from 'supertest';
 import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../../../app';
 import { generateAccessToken } from '../../../utils/token.util';
 import { User } from '../../auth/auth.model';
@@ -16,15 +15,12 @@ import { PhotoModel } from '../../gallery/photos/photo.model';
 import { CategoryModel } from '../../gallery/categories/category.model';
 
 describe('Dashboard Analytics Module E2E', () => {
-  let mongoServer: MongoMemoryServer;
-  let adminToken: string;
+    let adminToken: string;
   let adminId: string;
 
   beforeAll(async () => {
     // Setup MongoDB Memory Server
-    mongoServer = await MongoMemoryServer.create();
-    await mongoose.connect(mongoServer.getUri());
-
+        
     // Create Admin User
     const admin = await User.create({
       name: 'Admin User',
@@ -76,9 +72,7 @@ describe('Dashboard Analytics Module E2E', () => {
   });
 
   afterAll(async () => {
-    await mongoose.disconnect();
-    await mongoServer.stop();
-  });
+          });
 
   it('should fetch overview metrics successfully', async () => {
     const response = await request(app)

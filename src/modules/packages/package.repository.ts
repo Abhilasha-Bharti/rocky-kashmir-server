@@ -1,10 +1,10 @@
  
 import { Types, UpdateQuery } from 'mongoose';
-import mongoose from 'mongoose';
 import { PackageModel } from './package.model';
 import { IPackageDocument, IPackage } from './package.types';
 import { DatabaseError, ConflictError } from '../../core/errors/custom.error';
 import { PACKAGE_CONSTANTS } from './package.constants';
+import logger from '../../config/logger.config';
 
 export class PackageRepository {
   /**
@@ -18,7 +18,7 @@ export class PackageRepository {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('A package with this code or slug already exists');
       }
-      console.error('Database error in PackageRepository.create:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.create');
       throw new DatabaseError('Failed to create package');
     }
   }
@@ -32,7 +32,7 @@ export class PackageRepository {
         .populate('coverImage bannerImage gallery')
         .populate('createdBy updatedBy', 'name email');
     } catch (error) {
-      console.error('Database error in PackageRepository.findById:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.findById');
       throw new DatabaseError('Error retrieving package');
     }
   }
@@ -45,7 +45,7 @@ export class PackageRepository {
       return await PackageModel.findOne({ slug, isDeleted: false })
         .populate('coverImage bannerImage gallery');
     } catch (error) {
-      console.error('Database error in PackageRepository.findBySlug:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.findBySlug');
       throw new DatabaseError('Error retrieving package by slug');
     }
   }
@@ -57,7 +57,7 @@ export class PackageRepository {
     try {
       return await PackageModel.findOne({ packageCode, isDeleted: false });
     } catch (error) {
-      console.error('Database error in PackageRepository.findByPackageCode:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.findByPackageCode');
       throw new DatabaseError('Error retrieving package by code');
     }
   }
@@ -84,7 +84,7 @@ export class PackageRepository {
 
       return { data, total };
     } catch (error) {
-      console.error('Database error in PackageRepository.findMany:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.findMany');
       throw new DatabaseError('Failed to retrieve packages');
     }
   }
@@ -144,7 +144,7 @@ export class PackageRepository {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('A package with this code or slug already exists');
       }
-      console.error('Database error in PackageRepository.update:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.update');
       throw new DatabaseError('Failed to update package');
     }
   }
@@ -166,7 +166,7 @@ export class PackageRepository {
       );
       return result.modifiedCount > 0;
     } catch (error) {
-      console.error('Database error in PackageRepository.softDelete:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.softDelete');
       throw new DatabaseError('Failed to delete package');
     }
   }
@@ -179,7 +179,7 @@ export class PackageRepository {
       // Include deleted to ensure unique increment
       return await PackageModel.countDocuments();
     } catch (error) {
-      console.error('Database error in PackageRepository.getTotalCount:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.getTotalCount');
       throw new DatabaseError('Failed to count packages');
     }
   }
@@ -196,7 +196,7 @@ export class PackageRepository {
       const count = await PackageModel.countDocuments(filter);
       return count > 0;
     } catch (error) {
-      console.error('Database error in PackageRepository.slugExists:', error);
+      logger.error({ err: error }, 'Database error in PackageRepository.slugExists');
       throw new DatabaseError('Failed to check slug uniqueness');
     }
   }

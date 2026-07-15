@@ -1,4 +1,4 @@
-import mongoose, { Types } from 'mongoose';
+import { Types } from 'mongoose';
 import { INotificationDocument, INotification } from './notification.types';
 import { NotificationRepository } from './notification.repository';
 import { EmailProvider } from '../../providers/email/email.provider';

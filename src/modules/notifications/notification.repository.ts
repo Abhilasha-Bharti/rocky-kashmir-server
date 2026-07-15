@@ -1,4 +1,4 @@
-import mongoose, { Types } from 'mongoose';
+import { Types } from 'mongoose';
 import { INotificationDocument, INotification } from './notification.types';
 import { NotificationModel } from './notification.model';
 import { SharedCounterModel } from '../common/counter/counter.model';

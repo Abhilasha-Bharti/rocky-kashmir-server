@@ -1,7 +1,5 @@
 import { describe, expect, beforeAll, afterAll, it, jest } from '@jest/globals';
 import request from 'supertest';
-import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../../../app';
 import { generateAccessToken } from '../../../utils/token.util';
 import { User } from '../../auth/auth.model';
@@ -20,27 +18,19 @@ jest.mock('../../../providers/email/email.provider', () => {
 });
 
 describe('Notifications Module E2E', () => {
-  let mongoServer: MongoMemoryServer;
-  let adminToken: string;
+    let adminToken: string;
   let adminId: string;
   let notificationId: string;
 
   beforeAll(async () => {
-    mongoServer = await MongoMemoryServer.create({
-      instance: {
-        dbName: 'rocky-kashmir-test-notifications'
-      }
-    });
-    const mongoUri = mongoServer.getUri();
-    
+            
     process.env.NODE_ENV = 'test';
-    process.env.MONGODB_URI = mongoUri;
+
     process.env.JWT_SECRET = 'test_secret_key_for_jwt_auth';
     process.env.SMTP_HOST = 'smtp.test.com';
     process.env.SMTP_PORT = '587';
     
-    await mongoose.connect(mongoUri);
-    
+        
     // Create admin user
     const admin = await User.create({
       name: 'Admin User',
@@ -54,9 +44,7 @@ describe('Notifications Module E2E', () => {
   });
 
   afterAll(async () => {
-    await mongoose.disconnect();
-    await mongoServer.stop();
-  });
+          });
 
   it('should trigger a notification successfully', async () => {
     const response = await request(app)

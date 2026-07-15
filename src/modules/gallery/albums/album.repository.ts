@@ -2,6 +2,7 @@ import { Types, UpdateQuery } from 'mongoose';
 import { AlbumModel } from './album.model';
 import { IAlbumDocument, IAlbum } from './album.types';
 import { DatabaseError, ConflictError } from '../../../core/errors/custom.error';
+import logger from '../../../config/logger.config';
 
 export class AlbumRepository {
   /**
@@ -15,7 +16,7 @@ export class AlbumRepository {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('An album with this slug already exists');
       }
-      console.error('Database error in AlbumRepository.create:', error);
+      logger.error({ err: error }, 'Database error in AlbumRepository.create');
       throw new DatabaseError('Failed to create album');
     }
   }
@@ -35,7 +36,7 @@ export class AlbumRepository {
       }
       return await query;
     } catch (error) {
-      console.error('Database error in AlbumRepository.findById:', error);
+      logger.error({ err: error }, 'Database error in AlbumRepository.findById');
       throw new DatabaseError('Error retrieving album');
     }
   }
@@ -55,7 +56,7 @@ export class AlbumRepository {
       }
       return await query;
     } catch (error) {
-      console.error('Database error in AlbumRepository.findBySlug:', error);
+      logger.error({ err: error }, 'Database error in AlbumRepository.findBySlug');
       throw new DatabaseError('Error retrieving album by slug');
     }
   }
@@ -82,7 +83,7 @@ export class AlbumRepository {
 
       return { data, total };
     } catch (error) {
-      console.error('Database error in AlbumRepository.findMany:', error);
+      logger.error({ err: error }, 'Database error in AlbumRepository.findMany');
       throw new DatabaseError('Failed to retrieve albums');
     }
   }
@@ -101,7 +102,7 @@ export class AlbumRepository {
       if ((error as { code?: number }).code === 11000) {
         throw new ConflictError('An album with this slug already exists');
       }
-      console.error('Database error in AlbumRepository.update:', error);
+      logger.error({ err: error }, 'Database error in AlbumRepository.update');
       throw new DatabaseError('Failed to update album');
     }
   }
@@ -118,7 +119,7 @@ export class AlbumRepository {
       const count = await AlbumModel.countDocuments(filter);
       return count > 0;
     } catch (error) {
-      console.error('Database error in AlbumRepository.slugExists:', error);
+      logger.error({ err: error }, 'Database error in AlbumRepository.slugExists');
       throw new DatabaseError('Failed to check slug uniqueness');
     }
   }
@@ -140,7 +141,7 @@ export class AlbumRepository {
       );
       return result.modifiedCount > 0;
     } catch (error) {
-      console.error('Database error in AlbumRepository.softDelete:', error);
+      logger.error({ err: error }, 'Database error in AlbumRepository.softDelete');
       throw new DatabaseError('Failed to delete album');
     }
   }

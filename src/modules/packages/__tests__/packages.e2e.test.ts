@@ -60,7 +60,7 @@ describe('Packages API E2E', () => {
         .send(validPackageData);
 
       expect(res.status).toBe(201);
-      expect(res.body.status).toBe('success');
+      expect(res.body.success).toBe(true);
       expect(res.body.data).toHaveProperty('packageCode');
       expect(res.body.data.name).toBe(validPackageData.name);
       expect(res.body.data.slug).toBeDefined();

@@ -1,47 +1,35 @@
 import { describe, it, expect, beforeAll, afterAll } from '@jest/globals';
 import request from 'supertest';
 import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../../../../app';
 import { LeadModel } from '../lead.model';
 import { CRM_CONSTANTS } from '../lead.constants';
 import { User } from '../../../auth/auth.model';
+import { generateAccessToken } from '../../../../utils/token.util';
 
 describe('Leads E2E Tests', () => {
   let adminToken: string;
   let createdLeadId: string;
-  let mongoServer: MongoMemoryServer;
-
+  
   beforeAll(async () => {
-    mongoServer = await MongoMemoryServer.create();
-    const uri = mongoServer.getUri();
-    await mongoose.connect(uri);
+    // Connect handled in global setup
     
     // Register as Admin first
-    await User.create({
+    const adminUser = await User.create({
       name: 'Admin User',
-      email: 'admin@rockykashmir.com',
+      email: 'admin_leads@rockykashmir.com',
       password: 'Password123!',
       role: 'ADMIN',
+      accountStatus: 'ACTIVE',
       emailVerified: true
     });
       
-    // Login as Admin
-    const loginRes = await request(app)
-      .post('/api/v1/auth/login')
-      .send({
-        email: 'admin@rockykashmir.com',
-        password: 'Password123!',
-      });
-    
-    adminToken = loginRes.body.data.token;
+    adminToken = generateAccessToken({ id: adminUser._id.toString(), role: 'ADMIN', email: 'admin_leads@rockykashmir.com' });
   });
 
   afterAll(async () => {
     await LeadModel.deleteMany({});
-    await mongoose.disconnect();
-    await mongoServer.stop();
-  });
+          });
 
   describe('Public API - Lead Creation', () => {
     it('should create a lead successfully', async () => {
@@ -89,7 +77,7 @@ describe('Leads E2E Tests', () => {
           firstName: 'Test',
         });
 
-      expect(res.status).toBe(400); // Validation error
+      expect(res.status).toBe(422); // Validation error
     });
   });
 
@@ -132,7 +120,7 @@ describe('Leads E2E Tests', () => {
           status: CRM_CONSTANTS.LEAD_STATUS.COMPLETED
         });
 
-      expect(res.status).toBe(400); // Validation Error
+      expect(res.status).toBe(422); // Validation Error
     });
 
     it('should allow valid status transitions', async () => {
@@ -180,7 +168,7 @@ describe('Leads E2E Tests', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .send({});
 
-      expect(res.status).toBe(400);
+      expect(res.status).toBe(422);
     });
 
     it('should get dashboard statistics', async () => {

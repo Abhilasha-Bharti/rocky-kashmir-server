@@ -1,7 +1,7 @@
 import { Types, PipelineStage } from 'mongoose';
 import { ILeadDocument, ILead } from './lead.types';
 import { LeadModel, CounterModel } from './lead.model';
-import { ConflictError, NotFoundError } from '../../../core/errors/custom.error';
+import { ConflictError } from '../../../core/errors/custom.error';
 import { CRM_CONSTANTS } from './lead.constants';
 
 export class LeadRepository {
