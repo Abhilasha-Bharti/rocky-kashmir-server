@@ -1,7 +1,7 @@
 import { authRepository } from './auth.repository';
 import { RegisterInput, LoginInput } from './auth.validation';
 import { ConflictError, AuthenticationError } from '../../core/errors/custom.error';
-import { generateAccessToken, generateRefreshToken } from '../../utils/token.util';
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from '../../utils/token.util';
 import { SafeUser } from './auth.types';
 import { APP_CONSTANTS } from '../../shared/constants';
 
@@ -21,6 +21,7 @@ export class AuthService {
       id: newUser._id.toString(),
       role: newUser.role,
       email: newUser.email,
+      permissions: newUser.permissions || [],
     };
 
     const accessToken = generateAccessToken(jwtPayload);
@@ -55,6 +56,8 @@ export class AuthService {
       id: user._id.toString(),
       role: user.role,
       email: user.email,
+      rememberMe: input.rememberMe || false,
+      permissions: user.permissions || [],
     };
 
     const accessToken = generateAccessToken(jwtPayload);
@@ -72,6 +75,55 @@ export class AuthService {
 
   public async logout(userId: string): Promise<void> {
     await authRepository.updateRefreshToken(userId, null);
+  }
+
+  public async refreshToken(token: string): Promise<{ user: SafeUser; accessToken: string; refreshToken: string; rememberMe: boolean }> {
+    if (!token) {
+      throw new AuthenticationError('Refresh token is required');
+    }
+
+    let decoded;
+    try {
+      decoded = verifyRefreshToken(token);
+    } catch {
+      throw new AuthenticationError('Invalid or expired refresh token');
+    }
+
+    const user = await authRepository.findById(decoded.id);
+    if (!user) {
+      throw new AuthenticationError('User not found');
+    }
+
+    // Account Status checks
+    if (user.accountStatus === 'BLOCKED' || user.accountStatus === 'SUSPENDED') {
+      throw new AuthenticationError(`Account is ${user.accountStatus.toLowerCase()}`);
+    }
+
+    // Verify if the token matches the one in DB (Token Rotation)
+    if (user.refreshToken !== token) {
+      // Possible token theft, invalidate current session
+      await authRepository.updateRefreshToken(user._id.toString(), null);
+      throw new AuthenticationError('Invalid refresh token');
+    }
+
+    const jwtPayload = {
+      id: user._id.toString(),
+      role: user.role,
+      email: user.email,
+      rememberMe: decoded.rememberMe || false,
+      permissions: user.permissions || [],
+    };
+
+    const newAccessToken = generateAccessToken(jwtPayload);
+    const newRefreshToken = generateRefreshToken(jwtPayload);
+
+    await authRepository.updateRefreshToken(user._id.toString(), newRefreshToken);
+
+    const userObj = user.toObject();
+    delete userObj.password;
+    delete userObj.refreshToken;
+
+    return { user: userObj as SafeUser, accessToken: newAccessToken, refreshToken: newRefreshToken, rememberMe: decoded.rememberMe || false };
   }
 
   public async getMe(userId: string): Promise<SafeUser> {

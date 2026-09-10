@@ -17,7 +17,11 @@ export const APP_CONSTANTS = {
   ROLES: {
     GUEST: 'GUEST',
     CLIENT: 'CLIENT',
+    SUPER_ADMIN: 'SUPER_ADMIN',
     ADMIN: 'ADMIN',
+    MANAGER: 'MANAGER',
+    PHOTOGRAPHER: 'PHOTOGRAPHER',
+    EMPLOYEE: 'EMPLOYEE',
   },
 } as const;
 

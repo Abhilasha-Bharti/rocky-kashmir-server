@@ -1,6 +1,5 @@
 import { describe, it, expect, beforeAll, afterAll } from '@jest/globals';
 import request from 'supertest';
-import mongoose from 'mongoose';
 import app from '../../../../app';
 import { LeadModel } from '../lead.model';
 import { CRM_CONSTANTS } from '../lead.constants';

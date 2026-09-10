@@ -13,6 +13,7 @@ import logger from './config/logger.config';
 import { requestIdMiddleware } from './middlewares/request-id.middleware';
 import { errorMiddleware } from './middlewares/error.middleware';
 import { notFoundMiddleware } from './middlewares/not-found.middleware';
+import { sanitize } from './middlewares/sanitize.middleware';
 
 import swaggerUi from 'swagger-ui-express';
 import { openApiSpec } from './docs/openapi';
@@ -57,6 +58,9 @@ app.use(compression());
 
 // 6. Cookie Parser
 app.use(cookieParser());
+
+// 6.5 Sanitize against NoSQL Injection
+app.use(sanitize);
 
 // 7. express.json()
 app.use(express.json({ limit: '1mb' }));

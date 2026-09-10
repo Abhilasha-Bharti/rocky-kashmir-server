@@ -2,6 +2,7 @@ import { Router } from 'express';
 import healthRoute from './health.route';
 
 import { authRoutes } from '../modules/auth';
+import { userRoutes } from '../modules/users';
 import { categoryRoutes } from '../modules/gallery/categories';
 import { collectionRoutes } from '../modules/gallery/collections';
 import { albumRoutes } from '../modules/gallery/albums';
@@ -19,6 +20,7 @@ const router = Router();
 // Mount all v1 routes
 router.use('/health', healthRoute);
 router.use('/auth', authRoutes);
+router.use('/users', userRoutes);
 router.use('/gallery/categories', categoryRoutes);
 router.use('/gallery/collections', collectionRoutes);
 router.use('/gallery/albums', albumRoutes);

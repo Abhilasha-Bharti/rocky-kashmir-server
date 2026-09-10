@@ -5,23 +5,22 @@ import { APP_CONSTANTS } from '../../shared/constants';
 import { env } from '../../config/env.config';
 
 export class AuthController {
-  private setCookies(res: Response, accessToken: string, refreshToken: string) {
+  private setCookies(res: Response, accessToken: string, refreshToken: string, rememberMe: boolean = false) {
     const cookieOptions = {
       httpOnly: true,
       secure: env.NODE_ENV === 'production',
       sameSite: 'strict' as const,
+      path: '/',
     };
 
-    // Calculate maxAge by parsing string '7d', '15m' etc, for simplicity assuming ms values if strictly configured, 
-    // or relying on session duration. Here we use ms representations
     res.cookie(APP_CONSTANTS.AUTH.TOKEN_COOKIE_NAME, accessToken, {
       ...cookieOptions,
-      maxAge: 15 * 60 * 1000, // 15 mins
+      maxAge: 15 * 60 * 1000, // 15 mins for access token
     });
 
     res.cookie(APP_CONSTANTS.AUTH.REFRESH_COOKIE_NAME, refreshToken, {
       ...cookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      ...(rememberMe ? { maxAge: 30 * 24 * 60 * 60 * 1000 } : {}), // 30 days if rememberMe, else Session Cookie
     });
   }
 
@@ -32,7 +31,7 @@ export class AuthController {
 
   public register = async (req: Request, res: Response) => {
     const result = await authService.register(req.body);
-    this.setCookies(res, result.accessToken, result.refreshToken);
+    this.setCookies(res, result.accessToken, result.refreshToken, false);
 
     createdResponse({
       res,
@@ -42,8 +41,9 @@ export class AuthController {
   };
 
   public login = async (req: Request, res: Response) => {
-    const result = await authService.login(req.body);
-    this.setCookies(res, result.accessToken, result.refreshToken);
+    const { rememberMe, ...loginData } = req.body;
+    const result = await authService.login(loginData);
+    this.setCookies(res, result.accessToken, result.refreshToken, rememberMe);
 
     successResponse({
       res,
@@ -58,6 +58,27 @@ export class AuthController {
     }
     this.clearCookies(res);
     successResponse({ res, message: 'Logout successful' });
+  };
+
+  public refreshToken = async (req: Request, res: Response) => {
+    const token = req.cookies[APP_CONSTANTS.AUTH.REFRESH_COOKIE_NAME];
+    
+    // Pass to service, which will verify it and check against DB for rotation
+    const result = await authService.refreshToken(token);
+    
+    // We check if the existing token was a session cookie or a persistent one by checking if maxAge exists, 
+    // but typically we can assume if they are refreshing, we want to maintain the cookie state. 
+    // Wait, we don't know the original rememberMe state here natively unless we decode it or store it. 
+    // For now, let's keep the refresh token as a Session Cookie if they didn't rememberMe, 
+    // but the simplest way is to check the JWT iat/exp or just leave it as Session Cookie (by omitting rememberMe).
+    // Better yet: if they are still within the session, omit rememberMe so it stays a session cookie.
+    this.setCookies(res, result.accessToken, result.refreshToken, result.rememberMe);
+    
+    successResponse({
+      res,
+      message: 'Token refreshed successfully',
+      data: { user: result.user, accessToken: result.accessToken },
+    });
   };
 
   public getMe = async (req: Request, res: Response) => {

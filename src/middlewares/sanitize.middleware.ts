@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
-import qs from 'qs';
+
 // We'll write a simple recursive sanitizer that protects against basic NoSQL injection
 // keys containing $ or . are common in MongoDB injection attacks
 
@@ -21,13 +21,13 @@ const sanitizeValue = (value: unknown): unknown => {
 
 export const sanitize = (req: Request, res: Response, next: NextFunction): void => {
   if (req.body) {
-    req.body = sanitizeValue(req.body);
+    Object.defineProperty(req, 'body', { value: sanitizeValue(req.body), writable: true, configurable: true, enumerable: true });
   }
   if (req.query) {
-    req.query = sanitizeValue(req.query) as unknown as qs.ParsedQs;
+    Object.defineProperty(req, 'query', { value: sanitizeValue(req.query), writable: true, configurable: true, enumerable: true });
   }
   if (req.params) {
-    req.params = sanitizeValue(req.params) as Record<string, string>;
+    Object.defineProperty(req, 'params', { value: sanitizeValue(req.params), writable: true, configurable: true, enumerable: true });
   }
   next();
 };

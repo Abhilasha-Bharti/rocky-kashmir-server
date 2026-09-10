@@ -25,6 +25,7 @@ export const authenticate = (req: Request, res: Response, next: NextFunction): v
 
     // Attach authenticated user
     req.user = decoded;
+    req.permissions = decoded.permissions || [];
 
     next();
   } catch {

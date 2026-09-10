@@ -11,7 +11,7 @@ export const permission = (requiredPermission: string) => {
     const userPermissions = req.permissions || [];
 
     // System Admins typically bypass permission checks
-    if (req.user.role === 'ADMIN') {
+    if (req.user.role === 'SUPER_ADMIN') {
       return next();
     }
 

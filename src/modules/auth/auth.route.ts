@@ -11,6 +11,7 @@ const router = Router();
 router.post('/register', authLimiter, validate({ body: registerSchema }), asyncHandler(authController.register));
 router.post('/login', authLimiter, validate({ body: loginSchema }), asyncHandler(authController.login));
 router.post('/logout', authenticate, asyncHandler(authController.logout));
+router.post('/refresh', authLimiter, asyncHandler(authController.refreshToken));
 router.get('/me', authenticate, asyncHandler(authController.getMe));
 
 // Forgot / Reset password routes would go here in the future

@@ -22,6 +22,7 @@ export interface AuthenticatedUser {
   id: string;
   role: RoleType;
   email: string;
+  permissions?: string[];
 }
 
 export interface RequestContext {
@@ -33,6 +34,8 @@ export interface JwtPayload {
   id: string;
   role: RoleType;
   email: string;
+  rememberMe?: boolean;
+  permissions?: string[];
 }
 
 export interface CloudinaryUploadResult {

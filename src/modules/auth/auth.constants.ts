@@ -4,6 +4,7 @@ export const ACCOUNT_STATUS = {
   PENDING_VERIFICATION: 'PENDING_VERIFICATION',
   BLOCKED: 'BLOCKED',
   SUSPENDED: 'SUSPENDED',
+  DELETED: 'DELETED',
 } as const;
 
 export type AccountStatusType = (typeof ACCOUNT_STATUS)[keyof typeof ACCOUNT_STATUS];

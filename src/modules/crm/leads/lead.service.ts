@@ -93,7 +93,7 @@ export class LeadService {
 
     updateData.updatedBy = userId;
     
-    const updatedLead = await this.repository.update(id, updateData);
+    await this.repository.update(id, updateData);
 
     await this.repository.addTimelineEntry(id, {
       action: CRM_CONSTANTS.TIMELINE_ACTION.UPDATED,
@@ -134,7 +134,7 @@ export class LeadService {
       updateData.convertedAt = new Date();
     }
 
-    const updatedLead = await this.repository.update(id, updateData);
+    await this.repository.update(id, updateData);
 
     await this.repository.addTimelineEntry(id, {
       action: CRM_CONSTANTS.TIMELINE_ACTION.STATUS_CHANGED,
@@ -159,7 +159,7 @@ export class LeadService {
   async assignLead(id: string, assignedTo: string | null, userId: string): Promise<ILeadDocument> {
     await this.getLeadById(id);
     
-    const updatedLead = await this.repository.update(id, { 
+    await this.repository.update(id, { 
       assignedTo: assignedTo as string | undefined,
       updatedBy: userId 
     });
@@ -178,7 +178,7 @@ export class LeadService {
   async addNote(id: string, note: string, privateNote: boolean, userId: string): Promise<ILeadDocument> {
     await this.getLeadById(id); // verify exists
 
-    const updatedLead = await this.repository.addNote(id, {
+    await this.repository.addNote(id, {
       note,
       private: privateNote,
       createdBy: userId,
@@ -211,7 +211,7 @@ export class LeadService {
 
     if (conversionData.bookingId) updateData.convertedBooking = conversionData.bookingId as string;
     
-    const updatedLead = await this.repository.update(id, updateData);
+    await this.repository.update(id, updateData);
 
     await this.repository.addTimelineEntry(id, {
       action: CRM_CONSTANTS.TIMELINE_ACTION.CONVERTED,
